@@ -50,6 +50,7 @@ function collectAllTypeAlias(document: vscode.TextDocument): Array<{ name: strin
         true
     );
     const typeDefinitions: Array<{ name: string, pos: number, line: number }> = [];
+
     const visitor: ts.Visitor = (node) => {
         if (ts.isTypeAliasDeclaration(node)) {
             const line = document.positionAt(node.getStart()).line + 1;
