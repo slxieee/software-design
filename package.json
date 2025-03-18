@@ -18,11 +18,34 @@
         "title": "Hello World"
       },
       {
+        "command": "designpattern.helloAgain",
+        "title": "Hello Again"
+      },
+      {
         "command": "designpattern.showTypes",
         "title": "Show Type Definitions"
+      },
+      {
+        "command": "finder.refresh",
+        "title": "Refresh Finder"
       }
     ],
+    "views": {
+      "designpattern.finder": [
+        {
+          "id": "designpattern.finder",
+          "name": "Finder"
+        }
+      ]
+    },
     "menus": {
+      "view/title": [
+        {
+          "command": "finder.refresh",
+          "when": "view == designpattern.finder",
+          "group": "navigation@1"
+        }
+      ],
       "editor/context": [
         {
           "command": "designpattern.showTypes",

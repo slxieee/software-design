@@ -1,5 +1,7 @@
 deepseek:
 
+# 注意：下面的内容需要进一步验证
+
 # Q:
 在VSCode的代码中有没有比较好的使用Iterator模式的例子
 
