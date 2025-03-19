@@ -2,7 +2,8 @@
 // Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
 import ts from 'typescript';
-import { activate as activateFinder } from './designpattern/treeview';
+import { activate as activateFinder } from './designpattern/adapter';
+import { activate as activateObserver } from './designpattern/observer';
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
@@ -61,6 +62,7 @@ export function activate(context: vscode.ExtensionContext) {
 	});
 	context.subscriptions.push(helloWorldDisposable, showTypesDisposable);
 	activateFinder(context);
+	activateObserver(context);
 }
 
 function collectAllTypeAlias(document: vscode.TextDocument): Array<{ name: string, pos: number, line: number }> {

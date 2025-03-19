@@ -41,6 +41,8 @@ export const showTypesDisposable = vscode.commands.registerCommand('designpatter
     }
 });
 
+
+// concrete visitor
 function collectAllTypeAlias(document: vscode.TextDocument): Array<{ name: string, pos: number, line: number }> {
     const sourceCode = document.getText();
     const sourceFile = ts.createSourceFile(
