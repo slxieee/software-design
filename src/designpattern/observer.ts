@@ -1,6 +1,5 @@
 import * as vscode from 'vscode';
 export function activate(context: vscode.ExtensionContext) {
-    // ... existing activation code ...
 
     // 监听文档修改事件
     const changeSubscription = vscode.workspace.onDidChangeTextDocument(e => {

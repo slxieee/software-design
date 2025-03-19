@@ -18,10 +18,6 @@
         "title": "Hello World"
       },
       {
-        "command": "designpattern.helloAgain",
-        "title": "Hello Again"
-      },
-      {
         "command": "designpattern.showTypes",
         "title": "Show Type Definitions"
       },
