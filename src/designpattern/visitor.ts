@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import ts from 'typescript';
 
 
-export const showTypesDisposable = vscode.commands.registerCommand('designpattern.showTypes', async () => {
+const showTypesDisposable = vscode.commands.registerCommand('designpattern.showTypes', async () => {
     let document: vscode.TextDocument;
     if (vscode.window.activeTextEditor?.document.languageId === 'typescript') {
         document = vscode.window.activeTextEditor.document;
@@ -66,6 +66,10 @@ function collectAllTypeAlias(document: vscode.TextDocument): Array<{ name: strin
     };
     ts.visitNode(sourceFile, visitor);
     return typeDefinitions
+}
+
+export function activate(context: vscode.ExtensionContext) {
+    context.subscriptions.push(showTypesDisposable);
 }
 
 

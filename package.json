@@ -31,7 +31,7 @@
       }
     ],
     "views": {
-      "designpattern.finder": [
+      "explorer": [
         {
           "id": "designpattern.finder",
           "name": "Finder"
@@ -43,7 +43,7 @@
         {
           "command": "finder.refresh",
           "when": "view == designpattern.finder",
-          "group": "navigation@1"
+          "group": "navigation"
         }
       ],
       "editor/context": [

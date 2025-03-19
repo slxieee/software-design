@@ -1,71 +1,41 @@
-# designpattern README
+# Design Patterns in vscode
 
-This is the README for your extension "designpattern". After writing up a brief description, we recommend including the following sections.
+## 为什么选用VS Code
 
-## Features
+**Visual Studio Code（VS Code）的源码是学习设计模式和软件架构的优秀平台：**
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+1. **丰富的设计模式应用实例**  
+   - **观察者模式**：广泛用于事件处理（如文件保存、配置变更通知）。  
+   - **组合模式**：管理复杂的UI层级（如资源管理器树形结构）。  
+   - **命令模式**：通过`vscode.commands`实现解耦的操作封装（如撤销/重做）。  
+   - **适配器模式**：插件系统通过抽象接口对接不同语言服务。  
+   - **依赖注入**：核心服务通过DI容器管理依赖关系。
 
-For example if there is an image subfolder under your extension project workspace:
+2. **清晰的模块化架构**  
+   - **分层架构**：  
+     - 前端（UI渲染层）  
+     - 中间层（编辑器核心逻辑）  
+     - 后端（文件系统/进程管理）  
+   - **插件化架构**：通过`ExtensionHost`进程隔离扩展功能，实践微内核架构。  
+   - **高性能架构**：  
+     - 使用Web Workers处理密集型任务（如语法解析）  
+     - 延迟加载非关键模块（如语言智能感知）  
 
-\!\[feature X\]\(images/feature-x.png\)
+3. **现代化的工程实践典范**  
+   - **Monorepo结构**：通过Lerna管理多包依赖，适合大型项目组织。  
+   - **类型驱动开发**：TypeScript的全面应用展现接口设计艺术（含函数类型）。  
+   - **测试策略**：  
+     - 单元测试覆盖率>80%  
+     - 集成测试验证跨进程通信  
+     - 性能基准测试保障响应速度  
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+4. **开源生态的完整学习链**  
+   - **代码可读性**：严格的代码规范（ESLint+Prettier）和详尽的注释。  
+   - **演进历程可见**：通过Git历史追溯架构迭代（如从Monaco到Electron的迁移）。  
+   - **社区驱动设计**：超过500个活跃贡献者的协作模式，展现大规模协作架构的治理策略。
 
-## Requirements
+**结论**：VS Code不仅实现了经典设计模式，更展示了现代化云原生编辑器架构的最佳实践，其代码质量、架构清晰度和文档完整性为软件工程学习者提供了工业级参考样本。
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+## 关于当前的进度
 
-## Extension Settings
-
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+本学期开始逐步构建示例代码，并逐步完善。
