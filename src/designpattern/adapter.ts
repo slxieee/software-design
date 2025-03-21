@@ -28,12 +28,12 @@ class FileSystemItem extends vscode.TreeItem {
                 title: 'Open File',
                 arguments: [resourceUri]
             };
-        }
+        }  
     }
 }
 
-// TreeView 数据提供者
-class FinderTreeDataProvider implements vscode.TreeDataProvider<FileSystemItem> {
+// TreeView 数据提供者 - This class acts as an Adapter between the filesystem and VS Code's TreeView
+class FileSystemAdapter implements vscode.TreeDataProvider<FileSystemItem> {
     private _onDidChangeTreeData: vscode.EventEmitter<FileSystemItem | undefined | null | void> =
         new vscode.EventEmitter<FileSystemItem | undefined | null | void>();
 
@@ -51,51 +51,35 @@ class FinderTreeDataProvider implements vscode.TreeDataProvider<FileSystemItem> 
     }
 
     async getChildren(element?: FileSystemItem): Promise<FileSystemItem[]> {
-        // 如果没有打开工作区，则返回空
-        if (!this.workspaceRoot && !element) {
-            vscode.window.showInformationMessage('No workspace folder is open');
-            return Promise.resolve([]);
+        // 如果没有打开工作区或无目录路径，则返回空数组
+        if ((!this.workspaceRoot && !element) || (!element?.resourceUri.fsPath && !this.workspaceRoot)) {
+            return [];
         }
 
         // 获取目录路径
-        const directoryPath = element
-            ? element.resourceUri.fsPath
-            : this.workspaceRoot;
+        const directoryPath = element ? element.resourceUri.fsPath : this.workspaceRoot;
 
-        if (!directoryPath) {
-            return Promise.resolve([]);
-        }
+        // 读取目录内容
+        const files = await fs.promises.readdir(directoryPath!);
 
-        try {
-            // 读取目录内容
-            const files = await fs.promises.readdir(directoryPath);
+        // 适配过程：将文件系统项转换为VS Code TreeView项
+        const children = await Promise.all(
+            files.map(async file => {
+                const filePath = path.join(directoryPath!, file);
+                const stat = await fs.promises.stat(filePath);
+                return new FileSystemItem(
+                    vscode.Uri.file(filePath),
+                    stat.isDirectory()
+                );
+            })
+        );
 
-            // 创建子项
-            const children = await Promise.all(
-                files.map(async file => {
-                    const filePath = path.join(directoryPath, file);
-                    const stat = await fs.promises.stat(filePath);
-                    return new FileSystemItem(
-                        vscode.Uri.file(filePath),
-                        stat.isDirectory()
-                    );
-                })
-            );
-
-            // 文件夹优先排序
-            return children.sort((a, b) => {
-                if (a.isDirectory && !b.isDirectory) {
-                    return -1;
-                }
-                if (!a.isDirectory && b.isDirectory) {
-                    return 1;
-                }
-                return (a.label as string).localeCompare(b.label as string);
-            });
-        } catch (err) {
-            vscode.window.showErrorMessage(`Error reading directory: ${err}`);
-            return [];
-        }
+        // 文件夹优先排序
+        return children.sort((a, b) => {
+            if (a.isDirectory && !b.isDirectory) return -1;
+            if (!a.isDirectory && b.isDirectory) return 1;
+            return (a.label as string).localeCompare(b.label as string);
+        });
     }
 }
 
@@ -105,18 +89,18 @@ export function activate(context: vscode.ExtensionContext) {
         ? vscode.workspace.workspaceFolders[0].uri.fsPath
         : undefined;
 
-    // 创建数据提供者
-    const finderProvider = new FinderTreeDataProvider(workspaceRoot);
+    // 创建适配器实例
+    const finderAdapter = new FileSystemAdapter(workspaceRoot);
 
     // 注册树视图
     const treeView = vscode.window.createTreeView('designpattern.finder', {
-        treeDataProvider: finderProvider,
+        treeDataProvider: finderAdapter,
         showCollapseAll: true
     });
 
     // 注册刷新命令
     const refreshCommand = vscode.commands.registerCommand('finder.refresh', () => {
-        finderProvider.refresh();
+        finderAdapter.refresh();
     });
 
     // 添加到订阅中

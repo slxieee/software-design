@@ -68,12 +68,12 @@ context.subscriptions.push(saveSubscription);
 
 # Command 模式分析
 
-## 命令接口：
+## Command Interface:
 在VS Code中，使用了函数式的方式来实现命令模式。与传统命令模式的不同之处在于，这里没有设计一个命令接口，而是使用了函数类型。
 
-上面的代码注册了一个命令，其中，() => { finderProvider.refresh() } 相当于定义了Command的execute()方法。
+上面的代码注册了一个命令，其中，() => { finderProvider.refresh() } 相当于实现了Command的execute()方法。
 
-可以认为注册到命令表中的命令的接口是。
+可以认为注册到命令表中的命令的接口是：
 
 ```typescript
 interface Command {
@@ -84,7 +84,7 @@ interface Command {
 ```
 
 
-## 具体命令
+## ConcreteCommand
 
 refreshCommand是这个接口的一个实现(ConcreteCommand)。
 
