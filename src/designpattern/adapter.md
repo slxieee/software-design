@@ -4,15 +4,17 @@ treeview.ts 中使用 Adapter 模式将文件系统数据适配到 VS Code 的�
 
 ### **Adapter 模式的核心角色**
 1. **Target（目标接口）**：  
-   `vscode.TreeDataProvider<T>` 是 VS Code 定义的接口，它规定了树形视图的数据来源必须实现的方法（如 `getChildren`、`getTreeItem`）。这是 Adapter 需要适配到的目标接口。
+   `vscode.TreeDataProvider<T>` 是 VS Code 定义的接口，它规定了树形视图的数据来源必须实现的方法（如 `getChildren`、`getTreeItem`）。这是 Adapter 需要适配到的目标接口。其中，getTreeItem要求返回TreeItem类型的对象用于提供显示一个节点所需的信息
 
 2. **Adaptee（被适配者）**：  
-   `FileSystemItem` 类代表了文件系统中的实际数据（文件/目录），但它本身并不符合 `TreeDataProvider` 的接口要求。它的职责是封装文件系统节点的具体数据（如路径、类型），但无法直接用于树形视图的渲染。
+   `vscode.Uri` 类代表了文件系统中的实际数据（文件/目录），但它本身并不符合 `TreeDataProvider` 的接口要求。它的职责是封装文件系统节点的具体数据（如路径、类型），但无法直接用于树形视图的渲染。
+
+   在示例中引入了一个中间类：FileSystemItem，是TreeItem的子类。这可以看做是一个嵌套的将vscode.Url适配为TreeItem的适配器
 
 3. **Adapter（适配器）**：  
    `FinderTreeDataProvider` 类实现了 `TreeDataProvider` 接口，充当了适配器的角色。它将 `FileSystemItem`（文件系统数据）转换为符合 `TreeDataProvider` 接口要求的数据结构。具体来说：
    - `getChildren` 方法通过读取文件系统目录，生成 `FileSystemItem` 实例列表。
-   - `getTreeItem` 方法直接将 `FileSystemItem` 转换为 `TreeItem`（VS Code 需要的树节点格式）。
+   - `getTreeItem` 方法直接将 `FileSystemItem` 转换为 `TreeItem`（VS Code 需要的树节点格式）。在这里FileSystemItem已经适配为TreeItem，所以不需要额外的转换。
    - `refresh` 方法触发数据更新通知，确保视图与数据同步。
 
 ---
@@ -35,7 +37,7 @@ treeview.ts 中使用 Adapter 模式将文件系统数据适配到 VS Code 的�
 
 ### **总结：为什么这是 Adapter 模式的典型应用？**
 - **问题场景**：已有组件（文件系统数据）的接口与目标接口（`TreeDataProvider`）不兼容。
-- **解决方案**：通过适配器（`FinderTreeDataProvider`）将不兼容的接口转换为目标接口，**在不修改原有代码**的基础上实现功能扩展。
+- **解决方案**：通过适配器（`FileSystemAdapter`）将不兼容的接口转换为目标接口，**在不修改原有代码**的基础上实现功能扩展。
 - **学习价值**：此案例清晰展示了如何通过 Adapter 模式**桥接不同接口**，是理解设计模式中“接口隔离”和“解耦”思想的绝佳示例。
 
 ---
