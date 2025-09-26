@@ -44,14 +44,14 @@ const showTypesDisposable = vscode.commands.registerCommand('designpattern.showT
 
 // concrete visitor
 function collectAllTypeAlias(document: vscode.TextDocument): Array<{ name: string, pos: number, line: number }> {
-    const sourceCode = document.getText();
+    const typeDefinitions: Array<{ name: string, pos: number, line: number }> = [];
+
     const sourceFile = ts.createSourceFile(
         document.fileName,
-        sourceCode,
+        document.getText(),
         ts.ScriptTarget.Latest,
         true
     );
-    const typeDefinitions: Array<{ name: string, pos: number, line: number }> = [];
 
     const visitor: ts.Visitor = (node) => {
         if (ts.isTypeAliasDeclaration(node)) {

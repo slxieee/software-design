@@ -105,21 +105,21 @@ export function activate(context: vscode.ExtensionContext) {
 
     // 通过监听事件主动刷新
 
-    // if (workspaceRoot) {
-    //     const watcher = vscode.workspace.createFileSystemWatcher(
-    //         new vscode.RelativePattern(workspaceRoot, '**'),
-    //         false,  // 不忽略创建事件
-    //         false,  // 不忽略修改事件
-    //         false   // 不忽略删除事件
-    //     );
+    if (workspaceRoot) {
+        const watcher = vscode.workspace.createFileSystemWatcher(
+            new vscode.RelativePattern(workspaceRoot, '**'),
+            false,  // 不忽略创建事件
+            false,  // 不忽略修改事件
+            false   // 不忽略删除事件
+        );
 
-    //     // 注册文件系统变化监听器
-    //     watcher.onDidCreate(() => vscode.commands.executeCommand('finder.refresh'));
-    //     watcher.onDidChange(() => vscode.commands.executeCommand('finder.refresh'));
-    //     watcher.onDidDelete(() => vscode.commands.executeCommand('finder.refresh'));
+        // 注册文件系统变化监听器
+        watcher.onDidCreate(() => vscode.commands.executeCommand('finder.refresh'));
+        watcher.onDidChange(() => vscode.commands.executeCommand('finder.refresh'));
+        watcher.onDidDelete(() => vscode.commands.executeCommand('finder.refresh'));
 
-    //     context.subscriptions.push(watcher);
-    // }
+        context.subscriptions.push(watcher);
+    }
 
     // 添加到订阅中
     context.subscriptions.push(treeView, refreshCommand);
