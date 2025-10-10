@@ -65,7 +65,7 @@ function collectAllTypeAlias(document: vscode.TextDocument): Array<{ name: strin
         return ts.visitEachChild(node, visitor, undefined);
     };
     ts.visitNode(sourceFile, visitor);
-    return typeDefinitions
+    return typeDefinitions;
 }
 
 export function activate(context: vscode.ExtensionContext) {

@@ -1,5 +1,59 @@
 ## Adapter 模式
 
+
+## 模式结构
+
+```plantuml
+@startuml
+class Client  #white{
+}
+interface Target  #white{
+    operation()
+}
+class Adaptee{
+    operation()
+}
+class Adapter{
+    operation()
+}
+Client -> Target
+Target <|.. Adapter
+Adapter -> Adaptee
+@enduml
+```
+
+### vscode中的TreeViewer
+---
+
+```plantuml
+@startuml
+class TreeViewer <<client>> #white{
+    show()
+}
+class TreeItem{
+   id
+   label
+   icon
+   description
+}
+interface TreeDataProvider<A> <<target>> #white{
+    getChildren(): List<A>
+    getTreeItem(a:A): TreeItem
+}
+
+class FileSystemAdapter <<adapter>> #white{
+
+}
+TreeDataProvider <|..FileSystemAdapter 
+TreeViewer -> TreeDataProvider
+class fs <<adaptee>> #white{
+
+}
+FileSystemAdapter .> fs
+@enduml
+```
+
+
 treeview.ts 中使用 Adapter 模式将文件系统数据适配到 VS Code 的树形视图。
 
 ### **Adapter 模式的核心角色**
