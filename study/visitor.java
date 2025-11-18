@@ -13,6 +13,9 @@ interface ElementVisitor {
 }
 
 // 具体元素类
+/*
+ * 元素类就要implements Element接口，实现accept方法
+ */
 class Book implements Element {
     private String title;
     private double price;
@@ -30,9 +33,10 @@ class Book implements Element {
         return price;
     }
 
-    @Override
+    @Override // 实现accept方法
     public void accept(ElementVisitor visitor) {
-        visitor.visit(this);
+        visitor.visit(this); // accept方法调用访问者的visit方法，并传入当前对象。
+        // 之后visitor就可以直接操作传入的Book对象了。
     }
 }
 
@@ -124,7 +128,7 @@ class ReportVisitor implements ElementVisitor {
 }
 
 // 客户端
-public class VisitorDemo {
+public class visitor {
     public static void main(String[] args) {
         // 创建商品集合
         Element[] elements = new Element[] {
@@ -138,6 +142,7 @@ public class VisitorDemo {
         System.out.println("=== 商品报表 ===");
         for (Element element : elements) {
             element.accept(reporter);
+            // 每个元素调用accept，就相当于调用了reporter的visit方法，传入当前元素
         }
 
         // 价格访问者

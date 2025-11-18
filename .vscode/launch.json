@@ -2,11 +2,22 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "name": "visitor",
+            "request": "launch",
+            "mainClass": "visitor",
+            "projectName": "vscode-dp_247f3fbe"
+        },
+        {
             "name": "Run Extension",
             "type": "extensionHost",
             "request": "launch",
-            "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
-            "outFiles": ["${workspaceFolder}/out/**/*.js"],
+            "args": [
+                "--extensionDevelopmentPath=${workspaceFolder}"
+            ],
+            "outFiles": [
+                "${workspaceFolder}/out/**/*.js"
+            ],
             "preLaunchTask": "npm: compile",
             "cwd": "${workspaceFolder}"
         }
