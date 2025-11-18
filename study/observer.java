@@ -8,11 +8,13 @@ interface Observer {
 
 interface Subject {
     void register(Observer o);
-    void unregister(Observer o);
-    void notifyObservers();
+    void unregister(Observer o); 
+    void notifyObservers(); 
 }
 
 class ConcreteSubject implements Subject {
+    // subject类中会存observers的list
+    // final -> 表示observers是不可变的，只能在构造函数中初始化
     private final List<Observer> observers = new ArrayList<>();
     private String state;
 
@@ -26,6 +28,7 @@ class ConcreteSubject implements Subject {
 
     @Override
     public void register(Observer o) {
+        // 改动observers列表
         observers.add(o);
     }
 
@@ -36,6 +39,7 @@ class ConcreteSubject implements Subject {
 
     @Override
     public void notifyObservers() {
+        // 遍历observers，调用每个observer的update方法
         for (Observer o : new ArrayList<>(observers)) {
             o.update(state);
         }

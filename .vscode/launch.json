@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "ObserverDemo",
+            "request": "launch",
+            "mainClass": "ObserverDemo",
+            "projectName": "vscode-dp_247f3fbe"
+        },
+        {
+            "type": "java",
             "name": "visitor",
             "request": "launch",
             "mainClass": "visitor",
