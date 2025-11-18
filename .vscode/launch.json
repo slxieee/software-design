@@ -3,6 +3,41 @@
     "configurations": [
         {
             "type": "java",
+            "name": "CompositeDemo",
+            "request": "launch",
+            "mainClass": "CompositeDemo",
+            "projectName": "vscode-dp_247f3fbe"
+        },
+        {
+            "type": "java",
+            "name": "AbstractFactoryDemo",
+            "request": "launch",
+            "mainClass": "AbstractFactoryDemo",
+            "projectName": "vscode-dp_247f3fbe"
+        },
+        {
+            "type": "java",
+            "name": "IteratorDemo",
+            "request": "launch",
+            "mainClass": "IteratorDemo",
+            "projectName": "vscode-dp_247f3fbe"
+        },
+        {
+            "type": "java",
+            "name": "DecoratorDemo",
+            "request": "launch",
+            "mainClass": "DecoratorDemo",
+            "projectName": "vscode-dp_247f3fbe"
+        },
+        {
+            "type": "java",
+            "name": "CommandDemo",
+            "request": "launch",
+            "mainClass": "CommandDemo",
+            "projectName": "vscode-dp_247f3fbe"
+        },
+        {
+            "type": "java",
             "name": "AdapterDemo",
             "request": "launch",
             "mainClass": "AdapterDemo",
